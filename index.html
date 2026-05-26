@@ -3,274 +3,404 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ahmet Sefa Güren | Civil Engineer</title>
-
+  <title>Ahmet Sefa Güren | Structural Engineering</title>
+  <meta name="description" content="Personal academic website of Ahmet Sefa Güren, civil engineer and M.S. student in Structural Engineering at METU." />
   <style>
+    :root {
+      --ink: #172033;
+      --muted: #5f6b7a;
+      --card: rgba(255, 255, 255, 0.86);
+      --line: rgba(23, 32, 51, 0.12);
+      --blue: #1f5eff;
+      --teal: #1ca7a8;
+      --warm: #f5a524;
+      --shadow: 0 24px 70px rgba(20, 31, 56, 0.14);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f5f7fa;
-      color: #222;
-      line-height: 1.6;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(31, 94, 255, 0.18), transparent 28%),
+        radial-gradient(circle at 84% 20%, rgba(28, 167, 168, 0.18), transparent 30%),
+        radial-gradient(circle at 50% 86%, rgba(245, 165, 36, 0.16), transparent 28%),
+        linear-gradient(135deg, #f7fbff 0%, #eef3f8 45%, #f9fafb 100%);
+      min-height: 100vh;
+      line-height: 1.65;
+      overflow-x: hidden;
     }
 
-    header {
-      background: #1f2937;
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      opacity: 0.52;
+      background-image:
+        linear-gradient(rgba(23, 32, 51, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(23, 32, 51, 0.055) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to bottom, black 0%, black 65%, transparent 100%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      right: -180px;
+      top: 140px;
+      width: 620px;
+      height: 620px;
+      z-index: -1;
+      opacity: 0.20;
+      background:
+        repeating-linear-gradient(30deg, transparent 0 22px, rgba(23,32,51,0.28) 23px 25px),
+        repeating-linear-gradient(150deg, transparent 0 22px, rgba(23,32,51,0.22) 23px 25px);
+      clip-path: polygon(50% 0%, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%);
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1060px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 14px;
+      z-index: 10;
+      width: min(1060px, calc(100% - 36px));
+      margin: 14px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 12px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
       color: white;
-      padding: 50px 20px;
-      text-align: center;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 2.4rem;
-    }
-
-    header p {
-      margin-top: 10px;
-      font-size: 1.1rem;
-      color: #d1d5db;
-    }
-
-    nav {
-      background: #111827;
-      padding: 12px;
-      text-align: center;
-    }
-
-    nav a {
-      color: white;
-      margin: 0 12px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    nav a:hover {
-      color: #93c5fd;
-    }
-
-    main {
-      max-width: 900px;
-      margin: 30px auto;
-      padding: 0 20px;
-    }
-
-    section {
-      background: white;
-      margin-bottom: 25px;
-      padding: 25px;
-      border-radius: 14px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.07);
-    }
-
-    h2 {
-      color: #1f2937;
-      border-bottom: 2px solid #e5e7eb;
-      padding-bottom: 8px;
-    }
-
-    .tag {
-      display: inline-block;
-      background: #e0f2fe;
-      color: #075985;
-      padding: 6px 10px;
-      margin: 5px;
-      border-radius: 20px;
+      background: linear-gradient(135deg, var(--blue), var(--teal));
+      box-shadow: 0 10px 28px rgba(31, 94, 255, 0.28);
       font-size: 0.9rem;
     }
 
-    .button {
-      display: inline-block;
-      background: #2563eb;
-      color: white;
-      padding: 10px 16px;
-      margin: 6px 6px 6px 0;
-      border-radius: 8px;
+    .navlinks {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .navlinks a {
       text-decoration: none;
-      font-weight: bold;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 650;
+      padding: 8px 10px;
+      border-radius: 999px;
     }
 
-    .button:hover {
-      background: #1d4ed8;
+    .navlinks a:hover { background: rgba(31, 94, 255, 0.08); color: var(--blue); }
+
+    .hero {
+      padding: 92px 0 48px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: stretch;
     }
 
-    ul {
-      padding-left: 22px;
+    .hero-card, .side-card, section {
+      border: 1px solid var(--line);
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
     }
+
+    .hero-card { padding: clamp(28px, 4vw, 52px); }
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(31, 94, 255, 0.08);
+      color: #1749c8;
+      font-weight: 750;
+      font-size: 0.88rem;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 6vw, 5.8rem);
+      line-height: 0.95;
+      margin: 26px 0 18px;
+      letter-spacing: -0.07em;
+    }
+
+    .lead {
+      font-size: clamp(1.06rem, 2vw, 1.25rem);
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 0 26px;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      text-decoration: none;
+      font-weight: 800;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.primary { color: white; background: linear-gradient(135deg, var(--blue), #1644bf); box-shadow: 0 12px 26px rgba(31, 94, 255, 0.26); }
+    .btn.ghost { background: rgba(255, 255, 255, 0.7); color: var(--ink); }
+
+    .side-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 360px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .side-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -60px -120px auto;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(28,167,168,0.22), transparent 67%);
+    }
+
+    .mini-title { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 850; }
+    .big-number { font-size: 4.4rem; line-height: 1; letter-spacing: -0.06em; font-weight: 900; margin: 18px 0 8px; }
+    .side-card p { color: var(--muted); margin: 0; }
+
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .tag {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(23, 32, 51, 0.06);
+      border: 1px solid rgba(23, 32, 51, 0.08);
+      color: #354052;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    section { padding: clamp(22px, 3vw, 34px); margin-bottom: 22px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+    h2 { margin: 0; font-size: clamp(1.45rem, 2vw, 2rem); letter-spacing: -0.04em; }
+    .section-head span { color: var(--muted); font-weight: 700; font-size: 0.92rem; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .item {
+      padding: 17px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.58);
+    }
+    .item h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .item p { margin: 0; color: var(--muted); }
+
+    .timeline { display: grid; gap: 12px; }
+    .row {
+      display: grid;
+      grid-template-columns: 145px 1fr;
+      gap: 16px;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+    }
+    .row:first-child { border-top: 0; }
+    .date { color: var(--muted); font-weight: 800; font-size: 0.94rem; }
+    .row h3 { margin: 0 0 3px; font-size: 1.05rem; }
+    .row p { margin: 0; color: var(--muted); }
+
+    .publication {
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(31, 94, 255, 0.16);
+      background: linear-gradient(135deg, rgba(31,94,255,0.08), rgba(28,167,168,0.07));
+    }
+    .publication p { margin: 0; }
 
     footer {
+      color: var(--muted);
       text-align: center;
-      padding: 25px;
-      color: #6b7280;
-      font-size: 0.9rem;
+      padding: 34px 0 48px;
+      font-size: 0.95rem;
     }
 
-    .fun-note {
-      background: #fff7ed;
-      border-left: 5px solid #fb923c;
-      padding: 12px 15px;
-      border-radius: 8px;
-      color: #7c2d12;
+    @media (max-width: 780px) {
+      .nav { position: static; border-radius: 22px; align-items: flex-start; flex-direction: column; }
+      .navlinks { justify-content: flex-start; }
+      .hero { grid-template-columns: 1fr; padding-top: 42px; }
+      .grid { grid-template-columns: 1fr; }
+      .row { grid-template-columns: 1fr; gap: 4px; }
     }
   </style>
 </head>
-
 <body>
-
-  <header>
-    <h1>Ahmet Sefa Güren</h1>
-    <p>M.S. Student in Structural Engineering | Middle East Technical University</p>
-    <p>Steel Structures • Nonlinear Analysis • Finite Element Modeling • Coffee-Fueled Debugging</p>
-  </header>
-
-  <nav>
-    <a href="#about">About</a>
-    <a href="#cv">CV</a>
-    <a href="#research">Research</a>
-    <a href="#skills">Skills</a>
-    <a href="#profiles">Profiles</a>
+  <nav class="nav">
+    <div class="brand"><div class="mark">AS</div> Ahmet Sefa Güren</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#cv">CV</a>
+      <a href="#publications">Publications</a>
+      <a href="#profiles">Profiles</a>
+    </div>
   </nav>
 
-  <main>
+  <main class="wrap">
+    <div class="hero">
+      <div class="hero-card">
+        <div class="eyebrow">METU Structural Engineering · M.S. Student</div>
+        <h1>Steel, models, and a little nonlinear chaos.</h1>
+        <p class="lead">
+          I am a civil engineer interested in steel structures, nonlinear structural analysis, finite element modeling,
+          and computational workflows that turn structural behavior into something we can actually understand.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="cv.pdf" target="_blank" rel="noopener">Download CV</a>
+          <a class="btn ghost" href="https://orcid.org/0009-0000-6164-2048" target="_blank" rel="noopener">ORCID</a>
+          <a class="btn ghost" href="https://tr.linkedin.com/in/sefaguren" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+
+      <aside class="side-card">
+        <div>
+          <div class="mini-title">Current focus</div>
+          <div class="big-number">FE</div>
+          <p>Finite element modeling of steel shear-link behavior, local buckling, cyclic response, and OpenSees-based nonlinear frame formulations.</p>
+        </div>
+        <div class="tags">
+          <span class="tag">OpenSees</span>
+          <span class="tag">Abaqus</span>
+          <span class="tag">MATLAB</span>
+          <span class="tag">Steel Structures</span>
+        </div>
+      </aside>
+    </div>
 
     <section id="about">
-      <h2>About Me</h2>
-      <p>
-        I am a civil engineer and graduate student in Structural Engineering at
-        Middle East Technical University. My academic interests focus on steel structures,
-        nonlinear structural analysis, finite element modeling, and computational simulation
-        of structural behavior.
-      </p>
-
-      <p>
-        I am especially interested in understanding how structural members behave beyond
-        the elastic range, because real structures unfortunately do not always read the textbook
-        before deforming.
-      </p>
-
-      <div class="fun-note">
-        Current academic mood: trying to make nonlinear analysis linear in my head.
+      <div class="section-head">
+        <h2>About</h2>
+        <span>civil engineer / structural engineering</span>
       </div>
-    </section>
-
-    <section id="cv">
-      <h2>CV</h2>
-
-      <h3>Education</h3>
-      <ul>
-        <li>
-          <strong>M.S. in Structural Engineering</strong>,
-          Middle East Technical University, Ankara, Türkiye
-        </li>
-        <li>
-          <strong>B.S. in Civil Engineering</strong>,
-          Middle East Technical University, Ankara, Türkiye
-        </li>
-      </ul>
-
-      <h3>Experience</h3>
-      <ul>
-        <li>
-          <strong>Cold-Formed Steel Design / Coordination</strong> —
-          Experience in structural modeling, panelized systems, fabrication drawings,
-          and coordination between design, production, and field application.
-        </li>
-        <li>
-          <strong>Research Assistant / Project Contributor</strong> —
-          Numerical modeling of steel structural members using finite element methods.
-        </li>
-      </ul>
-
-      <h3>Selected Coursework</h3>
-      <ul>
-        <li>Nonlinear Structural Analysis</li>
-        <li>Finite Element Methods</li>
-        <li>Structural Dynamics</li>
-        <li>Steel Structures</li>
-        <li>Earthquake Engineering</li>
-        <li>Research Methods and Ethics in Civil Engineering</li>
-      </ul>
-
-      <h3>CV File</h3>
       <p>
-        You may also download my CV as a PDF:
+        I completed my B.S. in Civil Engineering at Middle East Technical University and I am currently pursuing my M.S. in Structural Engineering at METU.
+        My work sits around steel structures, nonlinear analysis, finite element modeling, and practical engineering coordination.
       </p>
-
-      <a class="button" href="cv.pdf" target="_blank">Download CV</a>
-
       <p>
-        <em>Note:</em> Personal information such as phone number, address, and personal photo
-        is intentionally omitted for data privacy.
+        I like problems where theory, computation, and engineering judgment have to meet. In other words: the exact place where models start complaining.
       </p>
     </section>
 
     <section id="research">
-      <h2>Research Interests</h2>
-
-      <span class="tag">Steel Structures</span>
-      <span class="tag">Nonlinear Analysis</span>
-      <span class="tag">Finite Element Modeling</span>
-      <span class="tag">Local Buckling</span>
-      <span class="tag">Earthquake Engineering</span>
-      <span class="tag">OpenSees</span>
-      <span class="tag">Abaqus</span>
-      <span class="tag">Bayesian Updating</span>
-
-      <p>
-        My current research interests include numerical modeling of steel members,
-        local buckling behavior, cyclic response of structural components, and nonlinear
-        finite element analysis.
-      </p>
+      <div class="section-head">
+        <h2>Research Interests</h2>
+        <span>what I keep reading about</span>
+      </div>
+      <div class="grid">
+        <div class="item"><h3>Steel Structures</h3><p>Behavior, design, stability, cyclic response, and member-level performance.</p></div>
+        <div class="item"><h3>Nonlinear Structural Analysis</h3><p>Material nonlinearity, geometric effects, path-dependent response, and numerical solution strategies.</p></div>
+        <div class="item"><h3>Finite Element Modeling</h3><p>Abaqus, OpenSees, MATLAB/Python workflows, verification, and model interpretation.</p></div>
+        <div class="item"><h3>Local Buckling & Shear Links</h3><p>Modeling steel shear-link behavior and developing simplified but meaningful nonlinear representations.</p></div>
+      </div>
     </section>
 
-    <section id="skills">
-      <h2>Technical Skills</h2>
-
-      <ul>
-        <li><strong>Structural Analysis:</strong> nonlinear analysis, finite element modeling, steel design</li>
-        <li><strong>Software:</strong> Abaqus, OpenSees, MATLAB, SAP2000, AutoCAD</li>
-        <li><strong>Programming:</strong> MATLAB, Python, Tcl, basic HTML/CSS</li>
-        <li><strong>Engineering Topics:</strong> steel structures, cold-formed steel, local buckling, cyclic behavior</li>
-      </ul>
-    </section>
-
-    <section id="profiles">
-      <h2>Academic Profiles</h2>
-
-      <p>
-        Academic and research profile links:
-      </p>
-
-      <a class="button" href="YOUR_GOOGLE_SCHOLAR_LINK" target="_blank">Google Scholar</a>
-      <a class="button" href="https://orcid.org/YOUR_ORCID_NUMBER" target="_blank">ORCID</a>
-      <a class="button" href="YOUR_LINKEDIN_LINK" target="_blank">LinkedIn</a>
-
-      <p>
-        ORCID: <strong>YOUR_ORCID_NUMBER</strong>
-      </p>
+    <section id="cv">
+      <div class="section-head">
+        <h2>CV Snapshot</h2>
+        <span>public version</span>
+      </div>
+      <div class="timeline">
+        <div class="row">
+          <div class="date">2025 - Present</div>
+          <div><h3>M.S. in Structural Engineering, METU</h3><p>Research focus on nonlinear modeling of steel structural members and computational structural analysis.</p></div>
+        </div>
+        <div class="row">
+          <div class="date">2018 - Jan 2025</div>
+          <div><h3>B.S. in Civil Engineering, METU</h3><p>CGPA: 3.40 / 4.00. Selected coursework includes reinforced concrete design, steel structures, earthquake engineering, FEM, and nonlinear analysis.</p></div>
+        </div>
+        <div class="row">
+          <div class="date">2025 - Present</div>
+          <div><h3>Cold-Formed Steel Design / Coordination Engineer</h3><p>Experience with CFS panelization, truss/wall drawing workflows, fabrication constraints, and design-production-field coordination.</p></div>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="cv.pdf" target="_blank" rel="noopener">Open full CV PDF</a>
+      </div>
     </section>
 
     <section id="publications">
-      <h2>Publications / Projects</h2>
-
-      <ul>
-        <li>
-          Numerical investigation of steel structural members using finite element modeling.
-        </li>
-        <li>
-          Research on nonlinear cyclic behavior and local buckling of steel components.
-        </li>
-        <li>
-          More publications will be added after they survive the review process.
-        </li>
-      </ul>
+      <div class="section-head">
+        <h2>Publications & Presentations</h2>
+        <span>selected work</span>
+      </div>
+      <div class="publication">
+        <p>
+          Kilic, D., <strong>Guren, A. S.</strong>, Coklu, M. M., Shaban, N., and Saritas, A. (2025).
+          “Modeling Steel Shear-Link Behavior in OpenSees with Nonlinear Frame Finite Element.”
+          Conference proceedings paper, The 13th International Symposium on Steel Structures & The 14th Pacific Structural Steel Conference,
+          Jeju, Korea, November 19-22, 2025.
+        </p>
+      </div>
+      <p>
+        Undergraduate Research Day poster presentation: “Bayesian Markov Chain Monte Carlo (MCMC)-Based Updating of Digital Twins of Offshore Platforms,” METU, December 2023.
+      </p>
     </section>
 
+    <section id="profiles">
+      <div class="section-head">
+        <h2>Profiles</h2>
+        <span>academic links</span>
+      </div>
+      <div class="grid">
+        <div class="item"><h3>ORCID</h3><p><a href="https://orcid.org/0009-0000-6164-2048" target="_blank" rel="noopener">0009-0000-6164-2048</a></p></div>
+        <div class="item"><h3>LinkedIn</h3><p><a href="https://tr.linkedin.com/in/sefaguren" target="_blank" rel="noopener">linkedin.com/in/sefaguren</a></p></div>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    © 2026 Ahmet Sefa Güren. Built with HTML, CSS, and mild structural engineering trauma.
+  <footer class="wrap">
+    Built with HTML, CSS, and a healthy respect for convergence problems.
   </footer>
-
 </body>
 </html>
